@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115835-2457-FKMRemark55UniformLayerBoundaries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $\\kappa>1$, does there exist a real threshold $X(\\kappa)$ such that for every real $x\\geq X(\\kappa)$, every integer $\\ell\\geq 2$, and every real $x_\\ell>1$ with $F^{[\\kappa]}(x_\\ell,\\ell)=F^{[\\kappa]}(x,1)$, one has $x_\\ell>x^{1/\\ell}$?\n\nThe question asks for the quantifier order $\\forall\\kappa>1\\;\\exists X(\\kappa)\\;\\forall x\\geq X(\\kappa)\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2$. The fixed-layer result described in Remark 5.5 has the order $\\forall\\kappa>1\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2\\;\\exists X(\\kappa,\\ell)$.",
+          "title": "Fan–Kobayashi–Molnar Remark 5.5 on Uniform Layer Boundaries",
+          "value": "A threshold depending only on κ gives the layer estimate used in Robin’s argument across all integer layers."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\kappa>1$，是否存在实数阈值 $X(\\kappa)$，使得对任意实数 $x\\geq X(\\kappa)$、任意整数 $\\ell\\geq 2$ 和任意实数 $x_\\ell>1$，只要 $F^{[\\kappa]}(x_\\ell,\\ell)=F^{[\\kappa]}(x,1)$，就有 $x_\\ell>x^{1/\\ell}$？\n\n本题要求量词顺序为 $\\forall\\kappa>1\\;\\exists X(\\kappa)\\;\\forall x\\geq X(\\kappa)\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2$。备注 5.5 所述逐层结论的量词顺序为 $\\forall\\kappa>1\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2\\;\\exists X(\\kappa,\\ell)$。",
+          "title": "Fan–Kobayashi–Molnar 备注 5.5 的统一层边界不等式",
+          "value": "只依赖 κ 的阈值使罗宾论证所需的层边界估计同时适用于所有整数层。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steve Fan",
+          "Mits Kobayashi",
+          "Grant Molnar"
+        ],
+        "locator": "arXiv:2511.02106v1, §5, Remark 5.5, equation (60), p. 36.",
+        "path": "README.md",
+        "prior_credit": "Steve Fan, Mits Kobayashi and Grant Molnar identify the uniform-in-layer gap in Remark 5.5. They obtain the fixed-layer result from Lemma 4.12 and prove the uniform comparison for κ = 2 in the appendix.",
+        "revision": "64847223f60e563821fa62c0c45b37a73b7eaf04",
+        "sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103"
+      },
+      "state": "preparing",
+      "target_digest": "2b4199579591a482be46aab4e70217034ce1bb35285d548d092f8262b745f52b"
+    }
+  }
 }
