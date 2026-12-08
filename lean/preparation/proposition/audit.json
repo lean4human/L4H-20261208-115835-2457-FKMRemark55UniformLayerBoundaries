@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a=1 the term t^a−t vanishes. Zero to the positive exponent κ is zero in Lean and in the source formula, and the denominator remains strictly positive.",
+      "clause": "layer-function",
+      "conclusion": "robinLayerF gives exactly F^[κ] in Definition 4.2 throughout the source domain. The change from multiplying by the reciprocal to division leaves the real value equal.",
+      "definitions": "The numerator and denominator are the two differences of real powers in Definition 4.2. Lean applies the natural logarithm to their quotient and divides by κ times the natural logarithm of the base.",
+      "dependencies": "The target uses Mathlib real powers and Real.log. The matching definition in the separate fixed upstream proof is definitionally equal, as checked with rfl.",
+      "hypotheses": "On the paper domain t>1, a≥1, κ>1, the inner bases of the real powers are nonnegative. The denominator of the inner fraction is strictly positive, and κ times log t is strictly positive.",
+      "nonvacuity": "For any given x>1 the formula gives the common positive value ε=F^[κ](x,1). Theorem 4.3 gives a layer base realizing ε at every natural layer.",
+      "quantifiers": "Definition 4.2 evaluates F for real κ>1, real t>1 and real a≥1. Here a is either 1 or the real cast of an integer layer ℓ≥2.",
+      "scope_and_credit": "The formula is due to Steve Fan, Mits Kobayashi and Grant Molnar in Definition 4.2, arXiv:2511.02106v1, pages 16–17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak cutoff x≥X includes its endpoint. A strict cutoff x>X gives the same eventual assertion by choosing a larger cutoff, and the threshold can always be chosen above 1.",
+      "clause": "uniform-threshold",
+      "conclusion": "The quantifier order lets X depend only on κ. A fixed-layer asymptotic alone allows the cutoff to depend on ℓ, so it supplies the weaker per-layer conclusion described by the authors.",
+      "definitions": "The real lower cutoff X expresses the eventual large-x regime in Remark 5.5. Natural ℓ with 2≤ℓ is exactly the set of integer layer indices of that remark.",
+      "dependencies": "Remark 5.5 invokes Lemma 4.12 for fixed κ and ℓ. The appendix argues by a polynomial for κ=2 and integer layers. The general threshold is supplied by the fixed upstream theorem.",
+      "hypotheses": "The strict parameter condition is 1<κ and the first included layer is ℓ=2. The paper takes x>1. Either formulation can increase its existential threshold to max(X,2) and retain the full layer range.",
+      "nonvacuity": "For any real cutoff X the tail contains every x≥max(X,2). The set of allowed layers includes ℓ=2 and every larger natural integer, including arbitrarily large ones.",
+      "quantifiers": "For each real κ>1, a single real X is chosen before x and ℓ. Every x≥X and every natural ℓ≥2 is then tested at this same threshold.",
+      "scope_and_credit": "Fan, Kobayashi and Molnar state the uniformity gap in Remark 5.5, equation (60), page 36 of arXiv:2511.02106v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ=2 the same inverse relation holds. At xℓ=1 the source domain ends and Lean imposes 1<xℓ, so the formula is never used there for the compared layer.",
+      "clause": "equal-value-layer",
+      "conclusion": "The equal-value implication applies exactly to the inverse-defined layer base. This follows from existence and uniqueness for each ε>0 and the arbitrariness of x in the sufficiently large tail.",
+      "definitions": "Definition 4.11 writes the layer base as the inverse xℓ^[κ](ε). At ε=F^[κ](x,1), the inverse for layer 1 returns x, and the inverse for layer ℓ returns the unique xℓ satisfying the equality.",
+      "dependencies": "Definitions 4.2 and 4.11 specify the same value equation. Continuity, strict decrease and the two endpoint limits in Theorem 4.3 justify the inverse and the equivalence of the presentations.",
+      "hypotheses": "For x>1 and ℓ≥2 the source ε is strictly positive. Both base arguments are in the domain of Theorem 4.3 once the threshold is increased above 1.",
+      "nonvacuity": "For each permitted κ and ℓ the continuous strictly decreasing map F^[κ](·,ℓ) ranges from infinity to zero on (1,∞). It therefore reaches F^[κ](x,1) for every x>1 at a unique point.",
+      "quantifiers": "Every candidate real xℓ>1 is subject to the conclusion if it has the required common value. This quantifier is inside the quantifiers for κ, x and ℓ.",
+      "scope_and_credit": "The layer-base identity is from Definition 4.11, page 24. Remark 5.5 uses this notation in §5, equation (60).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict sign excludes equality at the threshold used in the target. In the κ=2 appendix, the polynomial vanishes at x=2 and has positive sign for x>2. Choosing any cutoff greater than 2 gives the eventual strict comparison there.",
+      "clause": "strict-boundary",
+      "conclusion": "The strict lower bound in equation (60), xℓ>x^(1/ℓ), is the exact inequality in the frozen Lean target for all integer layers ℓ≥2.",
+      "definitions": "Lean coerces the natural layer index to the reals in 1/(ℓ : ℝ) and uses the real power of x. The comparison is written with the root on the left of the strict less-than sign.",
+      "dependencies": "Theorem 4.3 identifies the direction when comparing equal-value layer bases. The independently compiled upstream layer_boundary_uniform proves the complete inequality using an explicit F comparison and strict decrease.",
+      "hypotheses": "Every compared layer base has xℓ>1 and the same F-value as layer 1 at x. A threshold above 1 ensures the power represents the usual positive real root.",
+      "nonvacuity": "For each fixed ℓ≥2 the source asymptotic xℓ∼(ℓ x)^(1/ℓ) gives a limiting ratio xℓ/x^(1/ℓ)=ℓ^(1/ℓ)>1. The uniform assertion requires control over every layer using the same cutoff.",
+      "quantifiers": "The strict inequality must hold for each layer and each sufficiently large base x at the already chosen common threshold for κ.",
+      "scope_and_credit": "Remark 5.5 concerns the lower bound across all layers. Remark 4.16 concerns the upper bound x₂<√(2x), and §8 equation (73) concerns equality of critical values for different primes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "977d8715b70a675154dbcb312db29eb25815c2f04f60684e128f6c55b19d196a",
+  "repository": "lean4human/L4H-20261208-115835-2457-FKMRemark55UniformLayerBoundaries",
+  "reviewer_operation": "site-review-birttu17uYtytZBdBhfL7--qN5QuGmS9Qrpkl24d25g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 5.5 on page 36 of arXiv:2511.02106v1 identifies strict inequality (60), its fixed-layer regime from Lemma 4.12, and the open uniform quantifier. Definitions 4.2 and 4.11 specify F and its inverse layer bases. Theorem 4.3 guarantees the equal-value relation picks the unique source layer base for every layer. Increasing the real cutoff above one gives the paper domain in both directions. The frozen English and Chinese statements and Target.lean have the same quantifiers and strict bound. The appendix proves uniformity for κ=2 on a tail. Remark 4.16 and the §8 collision question concern different quantities or inequalities.",
+  "source_digest": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103",
+  "target_id": "proposition"
+}
