@@ -24,6 +24,30 @@
           "value": "只依赖 κ 的阈值使罗宾论证所需的层边界估计同时适用于所有整数层。"
         }
       },
+      "review": {
+        "boundary_cases": "Choose max(X,2) to enforce x>1 on the whole tail. Layer 2 is included. The strict bound in the κ=2 appendix is valid on a tail above its x=2 equality endpoint.",
+        "correspondence": {
+          "conclusion": "The source and Lean both require the strict bound x^(1/ℓ)<xℓ for each of those inputs.",
+          "correspondence": "Theorem 4.3 gives a unique inverse-defined base at every positive common value. The cutoff can be increased above 1 in either presentation. This establishes both directions between the source assertion and the equal-value formulation.",
+          "definitions": "The Lean function robinLayerF uses the exact numerator, denominator and logarithms of Definition 4.2. The layer base is identified by the equality from Definition 4.11.",
+          "hypotheses": "The parameter κ is any real greater than one. After choosing X depending only on κ, use every real x≥X and every integer ℓ≥2. The layer base satisfies xℓ>1 and the common-value equation.",
+          "reviewer": "site-review-birttu17uYtytZBdBhfL7--qN5QuGmS9Qrpkl24d25g",
+          "scope": "The target is the uniform lower bound stated in Remark 5.5 for all κ>1. The independently checked proof supplies this assertion. The original appendix supplies the κ=2 case.",
+          "source_statement": "Fan, Kobayashi and Molnar, A family of analogues to the Robin criterion, arXiv:2511.02106v1, §5, page 36, Remark 5.5 and equation (60), with Definitions 4.2 and 4.11 and Theorem 4.3."
+        },
+        "dependencies": "The frozen Lean proposition uses Mathlib real powers and logarithms. The source equivalence uses Theorem 4.3 and Definition 4.11. The general proof was compiled independently using the upstream declaration at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Real κ>1, real cutoff X and bases x≥X, natural layers ℓ≥2 and real values xℓ>1 satisfying the defining F equality.",
+        "evidence": {
+          "audit_sha256": "3f819154814d105862a749e704573712ed645b65cb7d1b19f068b39922c1de47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "977d8715b70a675154dbcb312db29eb25815c2f04f60684e128f6c55b19d196a"
+        },
+        "nonvacuity": "At every x>1 the common ε=F^[κ](x,1) is positive. The continuity, strict decrease and endpoint limits in Theorem 4.3 give precisely one xℓ>1 for that value for every natural layer ℓ≥2.",
+        "preparer": "site-publication-64847223f60e563821fa62c0c45b37a73b7eaf04",
+        "reviewer": "site-review-birttu17uYtytZBdBhfL7--qN5QuGmS9Qrpkl24d25g",
+        "source_sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103",
+        "target_digest": "2b4199579591a482be46aab4e70217034ce1bb35285d548d092f8262b745f52b"
+      },
       "source": {
         "authors": [
           "Steve Fan",
@@ -36,7 +60,7 @@
         "revision": "64847223f60e563821fa62c0c45b37a73b7eaf04",
         "sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b4199579591a482be46aab4e70217034ce1bb35285d548d092f8262b745f52b"
     }
   }

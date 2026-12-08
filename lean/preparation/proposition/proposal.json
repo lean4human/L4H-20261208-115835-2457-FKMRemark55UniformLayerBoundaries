@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $t>1$ and $a\\geq 1$, Definition 4.2 sets\n\n$$\nF^{[\\kappa]}(t,a)=\\frac{1}{\\kappa\\log t}\n\\log\\!\\left(\\frac{(t^{a+1}-1)^\\kappa-(t^a-1)^\\kappa}\n{(t^{a+1}-t)^\\kappa-(t^a-t)^\\kappa}\\right).\n$$",
+      "id": "layer-function",
+      "lean_fragment": "Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\kappa>1$, does there exist a real threshold $X(\\kappa)$ such that for every real $x\\geq X(\\kappa)$, every integer $\\ell\\geq 2$",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ κ : ℝ, 1 < κ → ∃ X : ℝ, ∀ x : ℝ, X ≤ x →\n    ∀ ℓ : ℕ, 2 ≤ ℓ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\kappa>1$, does there exist a real threshold $X(\\kappa)$ such that for every real $x\\geq X(\\kappa)$, every integer $\\ell\\geq 2$, and every real $x_\\ell>1$ with $F^{[\\kappa]}(x_\\ell,\\ell)=F^{[\\kappa]}(x,1)$",
+      "id": "equal-value-layer",
+      "lean_fragment": "∀ xℓ : ℝ, 1 < xℓ →\n      robinLayerF κ xℓ (ℓ : ℝ) = robinLayerF κ x 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one has $x_\\ell>x^{1/\\ell}$?",
+      "id": "strict-boundary",
+      "lean_fragment": "x ^ (1 / (ℓ : ℝ)) < xℓ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64847223f60e563821fa62c0c45b37a73b7eaf04",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one real cutoff depending only on κ>1. Beyond that cutoff, every integer layer ℓ≥2 has xℓ>x^(1/ℓ) at the common value F^[κ](x,1).",
+      "credit": "Steve Fan, Mits Kobayashi and Grant Molnar pose the uniformity question in Remark 5.5, equation (60), of arXiv:2511.02106v1, dated 3 November 2025. Lemma 4.12 provides the fixed-layer result and their appendix gives uniformity at κ=2. TrureTuring supplies the general Lean proof in layer_boundary_uniform at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Robin’s argument uses a lower bound for the bases of all integer layers. A cutoff chosen for a fixed layer cannot directly control the whole family of layers for the same base x.",
+      "statement": "For every real $\\kappa>1$, does there exist a real threshold $X(\\kappa)$ such that for every real $x\\geq X(\\kappa)$, every integer $\\ell\\geq 2$, and every real $x_\\ell>1$ with $F^{[\\kappa]}(x_\\ell,\\ell)=F^{[\\kappa]}(x,1)$, one has $x_\\ell>x^{1/\\ell}$?\n\nThe question asks for the quantifier order $\\forall\\kappa>1\\;\\exists X(\\kappa)\\;\\forall x\\geq X(\\kappa)\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2$. The fixed-layer result described in Remark 5.5 has the order $\\forall\\kappa>1\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2\\;\\exists X(\\kappa,\\ell)$.",
+      "title": "Fan–Kobayashi–Molnar Remark 5.5 on Uniform Layer Boundaries"
+    },
+    "zh": {
+      "contribution": "题目要求对每个实数 κ>1 选取一个只依赖 κ 的阈值。超过阈值后，在共同函数值 F^[κ](x,1) 处，对所有整数层 ℓ≥2 都有 xℓ>x^(1/ℓ)。",
+      "credit": "Steve Fan、Mits Kobayashi 和 Grant Molnar 在 2025 年 11 月 3 日的 arXiv:2511.02106v1 备注 5.5、式（60）提出统一性问题。引理 4.12 给出逐层结论，附录证明 κ=2 时的统一比较。一般情形的 Lean 证明见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 layer_boundary_uniform。",
+      "motivation": "罗宾原论证使用适用于所有整数层的层边界下界。逐层选取阈值时，同一个底数 x 未必同时达到每层的阈值。",
+      "statement": "对每个实数 $\\kappa>1$，是否存在实数阈值 $X(\\kappa)$，使得对任意实数 $x\\geq X(\\kappa)$、任意整数 $\\ell\\geq 2$ 和任意实数 $x_\\ell>1$，只要 $F^{[\\kappa]}(x_\\ell,\\ell)=F^{[\\kappa]}(x,1)$，就有 $x_\\ell>x^{1/\\ell}$？\n\n本题要求量词顺序为 $\\forall\\kappa>1\\;\\exists X(\\kappa)\\;\\forall x\\geq X(\\kappa)\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2$。备注 5.5 所述逐层结论的量词顺序为 $\\forall\\kappa>1\\;\\forall\\ell\\in\\mathbb{N},\\ \\ell\\geq 2\\;\\exists X(\\kappa,\\ell)$。",
+      "title": "Fan–Kobayashi–Molnar 备注 5.5 的统一层边界不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115835-2457-FKMRemark55UniformLayerBoundaries",
+  "review_scope": {
+    "boundary_cases": "Choose max(X,2) to enforce x>1 on the whole tail. Layer 2 is included. The strict bound in the κ=2 appendix is valid on a tail above its x=2 equality endpoint.",
+    "correspondence": {
+      "conclusion": "The source and Lean both require the strict bound x^(1/ℓ)<xℓ for each of those inputs.",
+      "correspondence": "Theorem 4.3 gives a unique inverse-defined base at every positive common value. The cutoff can be increased above 1 in either presentation. This establishes both directions between the source assertion and the equal-value formulation.",
+      "definitions": "The Lean function robinLayerF uses the exact numerator, denominator and logarithms of Definition 4.2. The layer base is identified by the equality from Definition 4.11.",
+      "hypotheses": "The parameter κ is any real greater than one. After choosing X depending only on κ, use every real x≥X and every integer ℓ≥2. The layer base satisfies xℓ>1 and the common-value equation.",
+      "reviewer": "site-review-birttu17uYtytZBdBhfL7--qN5QuGmS9Qrpkl24d25g",
+      "scope": "The target is the uniform lower bound stated in Remark 5.5 for all κ>1. The independently checked proof supplies this assertion. The original appendix supplies the κ=2 case.",
+      "source_statement": "Fan, Kobayashi and Molnar, A family of analogues to the Robin criterion, arXiv:2511.02106v1, §5, page 36, Remark 5.5 and equation (60), with Definitions 4.2 and 4.11 and Theorem 4.3."
+    },
+    "dependencies": "The frozen Lean proposition uses Mathlib real powers and logarithms. The source equivalence uses Theorem 4.3 and Definition 4.11. The general proof was compiled independently using the upstream declaration at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Real κ>1, real cutoff X and bases x≥X, natural layers ℓ≥2 and real values xℓ>1 satisfying the defining F equality.",
+    "nonvacuity": "At every x>1 the common ε=F^[κ](x,1) is positive. The continuity, strict decrease and endpoint limits in Theorem 4.3 give precisely one xℓ>1 for that value for every natural layer ℓ≥2.",
+    "preparer": "site-publication-64847223f60e563821fa62c0c45b37a73b7eaf04",
+    "reviewer": "site-review-birttu17uYtytZBdBhfL7--qN5QuGmS9Qrpkl24d25g",
+    "source_sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103",
+    "target_digest": "2b4199579591a482be46aab4e70217034ce1bb35285d548d092f8262b745f52b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fan",
+      "Mits Kobayashi",
+      "Grant Molnar"
+    ],
+    "locator": "arXiv:2511.02106v1, §5, Remark 5.5, equation (60), p. 36.",
+    "path": "README.md",
+    "prior_credit": "Steve Fan, Mits Kobayashi and Grant Molnar identify the uniform-in-layer gap in Remark 5.5. They obtain the fixed-layer result from Lemma 4.12 and prove the uniform comparison for κ = 2 in the appendix.",
+    "revision": "64847223f60e563821fa62c0c45b37a73b7eaf04",
+    "sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103"
+  },
+  "source_digest": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103",
+  "sources": {
+    "README.md": {
+      "sha256": "dfec36f99e0d3b9d33397c2f0624ce8db7ad2258d9afe0e4b7c90ce61306c103"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The function in Definition 4.2 of Fan–Kobayashi–Molnar. -/\nnoncomputable def robinLayerF (κ x a : ℝ) : ℝ :=\n  Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)\n\n/-- The layer-base formulation of Remark 5.5, with one threshold for every layer. -/\ndef wishpool_target_prop : Prop :=\n  ∀ κ : ℝ, 1 < κ → ∃ X : ℝ, ∀ x : ℝ, X ≤ x →\n    ∀ ℓ : ℕ, 2 ≤ ℓ → ∀ xℓ : ℝ, 1 < xℓ →\n      robinLayerF κ xℓ (ℓ : ℝ) = robinLayerF κ x 1 → x ^ (1 / (ℓ : ℝ)) < xℓ\n",
+    "state": "preparing",
+    "target_digest": "2b4199579591a482be46aab4e70217034ce1bb35285d548d092f8262b745f52b"
+  },
+  "target_id": "proposition"
+}
